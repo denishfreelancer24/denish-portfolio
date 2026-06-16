@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f8f6f2">
+<title>Denish Vaghela — Shopify Developer & UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f6f2;
+    --surface: #ffffff;
+    --surface2: #f0ede7;
+    --accent: #3d6bff;
+    --accent-light: #e8edff;
+    --accent2: #ff6b35;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --text-muted: #9a9a9a;
+    --border: rgba(0,0,0,0.08);
+    --border-strong: rgba(0,0,0,0.14);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-xl: 22px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-hover: 0 6px 28px rgba(0,0,0,0.11);
+    --font-display: 'Sora', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248,246,242,0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.25rem;
+  }
+  .nav-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: #2d58f0; color: #fff !important; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  section { padding: 64px 0; }
+
+  /* HERO */
+  .hero {
+    padding: 72px 0 64px;
+    background: var(--bg);
+  }
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+  }
+  .hero-text { flex: 1; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.2px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #2d58f0; transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 14px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 1.5px solid var(--border-strong);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+  .hero-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-light) 0%, #d8e4ff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    border: 3px solid rgba(61,107,255,0.15);
+  }
+  .hero-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  .stat-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--border-strong);
+    align-self: center;
+  }
+
+  /* SECTION HEADER */
+  .section-header { margin-bottom: 2.5rem; }
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    line-height: 1.25;
+  }
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    max-width: 520px;
+  }
+
+  /* SKILLS */
+  .skills-bg { background: var(--surface); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .skill-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .skill-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+  .skill-card h3 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+  }
+  .skill-card p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 500;
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 3px 9px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .project-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .project-type {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .project-card h3 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .project-card .project-url {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    word-break: break-all;
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 8px 14px;
+    background: var(--accent-light);
+    border-radius: 50px;
+    width: fit-content;
+    transition: background 0.2s;
+  }
+  .project-link:hover { background: #d0dcff; }
+  .project-link svg { width: 13px; height: 13px; stroke: var(--accent); flex-shrink: 0; }
+
+  /* FIGMA DESIGNS */
+  .figma-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .figma-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .figma-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+  .figma-preview {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+  .figma-preview.books { background: linear-gradient(135deg, #e8f4e8 0%, #c8e8c8 100%); }
+  .figma-preview.habit { background: linear-gradient(135deg, #e8e4f8 0%, #d0c8f0 100%); }
+  .figma-preview.noted { background: linear-gradient(135deg, #fef0e8 0%, #fdd8c0 100%); }
+  .figma-info { padding: 1rem 1.25rem; }
+  .figma-info h3 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+  }
+  .figma-info p { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px; }
+  .figma-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .figma-link:hover { text-decoration: underline; }
+
+  /* CONTACT */
+  .contact-bg { background: var(--surface); }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .contact-text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .contact-text p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+  .contact-items { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(61,107,255,0.08); }
+  .contact-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .icon-email { background: #fff0e8; }
+  .icon-phone { background: #e8f8e8; }
+  .icon-linkedin { background: #e8f0ff; }
+  .contact-item-text { flex: 1; }
+  .contact-item-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-item-value { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-top: 1px; word-break: break-all; }
+  .contact-form { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 2rem; }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(61,107,255,0.1); }
+  .form-group textarea { min-height: 100px; }
+  .btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
+  }
+  .btn-submit:hover { background: #2d58f0; }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* MOBILE HAMBURGER */
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .nav-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 1.25rem 1rem;
+    background: rgba(248,246,242,0.97);
+    border-top: 1px solid var(--border);
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile a:last-child { border-bottom: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+    .hero-inner { flex-direction: column-reverse; gap: 2rem; text-align: center; }
+    .hero-avatar { width: 140px; height: 140px; font-size: 38px; }
+    .hero-actions { justify-content: center; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .hero-stats { justify-content: center; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 48px 0; }
+    .hero { padding: 48px 0 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .figma-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 26px; }
+    .btn-primary, .btn-secondary { font-size: 13px; padding: 10px 18px; }
+  }
+
+  /* Safe area for iOS notch/Dynamic Island */
+  @supports(padding: max(0px)) {
+    nav { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); }
+    footer { padding-left: max(1.25rem, env(safe-area-inset-left)); padding-right: max(1.25rem, env(safe-area-inset-right)); padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Denish<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#shopify">Shopify</a></li>
+      <li><a href="#wordpress">WordPress</a></li>
+      <li><a href="#figma">Figma</a></li>
+      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="navMobile">
+    <a href="#skills" onclick="toggleMenu()">Skills</a>
+    <a href="#shopify" onclick="toggleMenu()">Shopify Projects</a>
+    <a href="#wordpress" onclick="toggleMenu()">WordPress Projects</a>
+    <a href="#figma" onclick="toggleMenu()">Figma Designs</a>
+    <a href="#contact" onclick="toggleMenu()">Hire Me</a>
+  </nav>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Available for projects</div>
+      <h1>Shopify Developer<br>&amp; <span>UI/UX Designer</span></h1>
+      <p class="hero-desc">3+ years helping D2C brands, startups, and entrepreneurs build high-performing, visually engaging digital products — from concept to launch.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.36 2 2 0 0 1 3.59 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.93a16 16 0 0 0 6.05 6.05l.89-.89a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Let's Talk
+        </a>
+        <a href="https://shashwatfashionexhibition.my.canva.site/copy-of-denishportfolio" target="_blank" rel="noopener" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View Portfolio
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years exp.</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Live projects</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label">Platforms</div></div>
+      </div>
+    </div>
+    <div class="hero-avatar">DV</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-bg">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">What I do</p>
+      <h2 class="section-title">Core Expertise</h2>
+      <p class="section-sub">End-to-end digital product development — from design system to deployed store.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🛍️</div>
+        <h3>Shopify Development</h3>
+        <p>Full-service Shopify expertise — from theme builds to ongoing maintenance for conversion-focused stores.</p>
+        <div class="skill-tags">
+          <span class="tag">Shopify Development</span><span class="tag">Theme Customization</span><span class="tag">Custom Sections</span><span class="tag">Liquid Development</span><span class="tag">Responsive Design</span><span class="tag">App Integration</span><span class="tag">Speed Optimization</span><span class="tag">Bug Fixing</span><span class="tag">Store Maintenance</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>UI/UX Design (Figma)</h3>
+        <p>Wireframes, interactive prototypes, and full website & app designs with a sharp focus on user journeys and conversion funnels.</p>
+        <div class="skill-tags">
+          <span class="tag">Wireframes</span><span class="tag">Prototypes</span><span class="tag">Design systems</span><span class="tag">Mobile-first</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <h3>Frontend Development</h3>
+        <p>Clean, semantic HTML, CSS, and JavaScript — optimized for performance, accessibility, and flawless mobile rendering.</p>
+        <div class="skill-tags">
+          <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive</span><span class="tag">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">✏️</div>
+        <h3>Graphic Design</h3>
+        <p>Social media creatives, branding kits, marketing materials, and cohesive visual assets that make brands recognizable.</p>
+        <div class="skill-tags">
+          <span class="tag">Branding</span><span class="tag">Social media</span><span class="tag">Marketing</span><span class="tag">Visual identity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOPIFY PROJECTS -->
+<section id="shopify">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Live work</p>
+      <h2 class="section-title">Shopify Projects</h2>
+      <p class="section-sub">Real stores, real results — built for performance and beautiful UX.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <p class="project-type">Shopify · D2C Brand</p>
+        <h3>The Wonderverse Labs</h3>
+        <p class="project-url">thewonderverselabs.com</p>
+        <a href="https://www.thewonderverselabs.com/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Parenting</p>
+        <h3>Qatar Moms</h3>
+        <p class="project-url">qatarmoms.com</p>
+        <a href="https://qatarmoms.com/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Leather Goods</p>
+        <h3>Hulsh Leather</h3>
+        <p class="project-url">hulshleather.com</p>
+        <a href="https://hulshleather.com/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Winery</p>
+        <h3>Sirromet</h3>
+        <p class="project-url">sirromet.com</p>
+        <a href="https://www.sirromet.com/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Fashion</p>
+        <h3>Shop Atelje</h3>
+        <p class="project-url">shopatelje.com</p>
+        <a href="https://shopatelje.com/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Beverage</p>
+        <h3>Brave Brewing</h3>
+        <p class="project-url">bravebrewing.co.nz</p>
+        <a href="https://bravebrewing.co.nz/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Lifestyle</p>
+        <h3>Honest Wolf</h3>
+        <p class="project-url">honestwolf.co.nz</p>
+        <a href="https://www.honestwolf.co.nz/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">Shopify · Swimwear</p>
+        <h3>Venroy</h3>
+        <p class="project-url">venroy.com.au</p>
+        <a href="https://venroy.com.au/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WORDPRESS PROJECTS -->
+<section id="wordpress" class="skills-bg">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Live work</p>
+      <h2 class="section-title">WordPress Projects</h2>
+      <p class="section-sub">Custom WordPress builds focused on content, performance, and editorial flexibility.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <p class="project-type">WordPress · Travel Media</p>
+        <h3>Travel Daily Media</h3>
+        <p class="project-url">traveldailymedia.com</p>
+        <a href="https://traveldailymedia.com" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">WordPress · Awards</p>
+        <h3>Awards.info</h3>
+        <p class="project-url">awards.info</p>
+        <a href="https://awards.info" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">WordPress · Community</p>
+        <h3>Ballywho</h3>
+        <p class="project-url">ballywho.com</p>
+        <a href="https://ballywho.com/" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-type">WordPress · Finance</p>
+        <h3>The MD Investor</h3>
+        <p class="project-url">themdinvestor.com</p>
+        <a href="https://themdinvestor.com" target="_blank" rel="noopener" class="project-link">
+          Visit live
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FIGMA DESIGNS -->
+<section id="figma">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-eyebrow">Design work</p>
+      <h2 class="section-title">Figma Designs</h2>
+      <p class="section-sub">UX-first design work — wireframes through to polished, interactive prototypes.</p>
+    </div>
+    <div class="figma-grid">
+
+      <div class="figma-card">
+        <div class="figma-preview books">📚</div>
+        <div class="figma-info">
+          <h3>Books E-Commerce Website</h3>
+          <p>Full e-commerce UI for a books store — browsing, product, cart, and checkout flows.</p>
+          <a href="https://www.figma.com/design/5q7lhVyrCOsmEKxDZyaYNe/books_E-commerce-website?m=auto&t=cROfXwLwTVYBTOjv-6" target="_blank" rel="noopener" class="figma-link">View in Figma →</a>
+        </div>
+      </div>
+
+      <div class="figma-card">
+        <div class="figma-preview habit">🔁</div>
+        <div class="figma-info">
+          <h3>Habit Tracker — Daily Routine</h3>
+          <p>Mobile app design for daily habit tracking with streaks, progress rings, and reminders.</p>
+          <a href="https://www.figma.com/design/BnhU6WQPQM6YBmUUUNXPxI/Habit-Tracker_-Daily-Routine?m=auto&t=cROfXwLwTVYBTOjv-6" target="_blank" rel="noopener" class="figma-link">View in Figma →</a>
+        </div>
+      </div>
+
+      <div class="figma-card">
+        <div class="figma-preview noted">🗒️</div>
+        <div class="figma-info">
+          <h3>Noted Card App Website</h3>
+          <p>Landing page design for a card-based note-taking app — clean, minimal, editorial.</p>
+          <a href="https://www.figma.com/design/ypSaop8cVwGNXl4smV9iBj/noted-card-app-website-evelina?m=auto&t=cROfXwLwTVYBTOjv-6" target="_blank" rel="noopener" class="figma-link">View in Figma →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-bg">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <p class="section-eyebrow">Get in touch</p>
+        <h2 class="contact-text" style="font-family:var(--font-display);font-size:clamp(22px,3.5vw,30px);font-weight:700;letter-spacing:-0.5px;margin-bottom:12px;color:var(--text-primary);">Let's build something<br>great together</h2>
+        <p style="font-size:15px;color:var(--text-secondary);line-height:1.7;margin-bottom:1.75rem;">Open to freelance projects, long-term collaborations, and consulting. D2C brands and startups welcome.</p>
+        <div class="contact-items">
+          <a href="mailto:denish.freelancer24@gmail.com" class="contact-item">
+            <div class="contact-icon icon-email">📧</div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">denish.freelancer24@gmail.com</div>
+            </div>
+          </a>
+          <a href="tel:+916355152115" class="contact-item">
+            <div class="contact-icon icon-phone">📱</div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">Phone / WhatsApp</div>
+              <div class="contact-item-value">+91 6355 152 115</div>
+            </div>
+          </a>
+          <a href="https://www.linkedin.com/in/denish-vaghela-b095362b6/" target="_blank" rel="noopener" class="contact-item">
+            <div class="contact-icon icon-linkedin">💼</div>
+            <div class="contact-item-text">
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-value">denish-vaghela-b095362b6</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <p class="form-title">Send a message</p>
+        <div class="form-group">
+          <label for="name">Your name</label>
+          <input type="text" id="name" placeholder="Jane Smith" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="jane@company.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="project">What do you need?</label>
+          <input type="text" id="project" placeholder="e.g. Shopify store redesign">
+        </div>
+        <div class="form-group">
+          <label for="message">Tell me more</label>
+          <textarea id="message" placeholder="A bit about your project, timeline, and budget..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit()">Send Message ✉️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built by Denish Vaghela &nbsp;·&nbsp; <a href="mailto:denish.freelancer24@gmail.com">denish.freelancer24@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/denish-vaghela-b095362b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    var menu = document.getElementById('navMobile');
+    menu.classList.toggle('open');
+  }
+  function handleSubmit() {
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var project = document.getElementById('project').value.trim();
+    var message = document.getElementById('message').value.trim();
+    if (!name || !email || !project) {
+      alert('Please fill in name, email, and project type.');
+      return;
+    }
+    var subject = encodeURIComponent('Project Enquiry from ' + name + ' — ' + project);
+    var body = encodeURIComponent('Hi Denish,\n\nName: ' + name + '\nEmail: ' + email + '\nProject: ' + project + '\n\n' + message);
+    window.location.href = 'mailto:denish.freelancer24@gmail.com?subject=' + subject + '&body=' + body;
+  }
+</script>
+
+</body>
+</html>
